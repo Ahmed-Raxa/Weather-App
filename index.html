@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="The Weather — Real-time weather forecasts, hourly & 7-day outlook, air quality, radar maps and severe weather alerts for any city worldwide." />
+  <title>The Weather — Real-Time Forecasts & Weather Alerts</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" id="site-logo">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="10" cy="12" r="5" fill="#29B6F6" />
+          <path
+            d="M10 7V5M10 19v-2M5 12H3M17 12h-2M7.05 8.05L5.636 6.636M14.364 15.364l-1.414-1.414M7.05 15.95L5.636 17.364M14.364 8.636L12.95 7.222"
+            stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M14 14a5 5 0 0 1 5-5h.5A3.5 3.5 0 0 1 23 12.5v0a3.5 3.5 0 0 1-3.5 3.5h-9A2 2 0 0 1 8.5 14v0"
+            fill="rgba(255,255,255,0.15)" stroke="#29B6F6" stroke-width="1.2" />
+        </svg>
+        <span>The Weather</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" role="navigation" aria-label="Main navigation">
+        <a href="index.html" class="active" id="nav-home">Home</a>
+        <a href="#forecast" id="nav-forecast">Forecast</a>
+        <a href="#details" id="nav-details">Details</a>
+        <a href="#features" id="nav-features">Features</a>
+        <a href="#about" id="nav-about">About</a>
+        <a href="weather.html" id="nav-weather" class="nav-cta">Search Weather</a>
+        <a href="contact.html" id="nav-contact">Contact</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-particles" id="hero-particles" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <!-- LEFT -->
+      <div class="hero-left">
+        <div class="hero-badge">🌐 Live Global Weather Data</div>
+        <h1>
+          Your World's<br>
+          <span class="highlight">Weather</span>,<br>
+          Beautifully Clear.
+        </h1>
+        <p>Accurate real-time forecasts, hourly breakdowns, 7-day outlooks, and severe weather alerts — all in one
+          place, powered by live API data.</p>
+        <div class="hero-actions">
+          <a href="weather.html" class="btn-primary" id="hero-search-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            Search Any City
+          </a>
+          <a href="#forecast" class="btn-secondary" id="hero-forecast-btn">
+            📅 See Forecast
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT — Live Widget -->
+      <div class="hero-widget" id="hero-widget">
+        <div class="widget-location">
+          📍 <span id="widget-location-text">Detecting location…</span>
+        </div>
+        <div class="widget-city" id="widget-city">--</div>
+        <div class="widget-date" id="widget-date">--</div>
+
+        <div class="widget-main">
+          <div class="widget-icon" id="widget-icon">⏳</div>
+          <div>
+            <div class="widget-temp" id="widget-temp">--<sup>°C</sup></div>
+            <div class="widget-condition" id="widget-condition">Loading...</div>
+            <div class="widget-feels" id="widget-feels">Feels like --°C</div>
+          </div>
+        </div>
+
+        <div class="widget-divider"></div>
+
+        <div class="widget-stats">
+          <div class="widget-stat">
+            <div class="widget-stat-val" id="ws-humidity">--%</div>
+            <div class="widget-stat-label">Humidity</div>
+          </div>
+          <div class="widget-stat">
+            <div class="widget-stat-val" id="ws-wind">-- km/h</div>
+            <div class="widget-stat-label">Wind</div>
+          </div>
+          <div class="widget-stat">
+            <div class="widget-stat-val" id="ws-visibility">-- km</div>
+            <div class="widget-stat-label">Visibility</div>
+          </div>
+        </div>
+
+        <!-- Quick search inside widget -->
+        <div class="widget-search">
+          <input type="text" id="widget-search-input" placeholder="Search city…" aria-label="Quick city search">
+          <button id="widget-search-btn" aria-label="Search weather">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </button>
+        </div>
+        <div class="widget-error" id="widget-error"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAR ===== -->
+  <div class="stats-bar" id="stats-bar">
+    <div class="container">
+      <div class="stats-bar-inner">
+        <div class="stat-item">
+          <div class="stat-icon">🌡️</div>
+          <div class="stat-info">
+            <div class="stat-label">Temperature</div>
+            <div class="stat-value" id="sb-temp">Loading…</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">💧</div>
+          <div class="stat-info">
+            <div class="stat-label">Humidity</div>
+            <div class="stat-value" id="sb-humidity">--</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🌬️</div>
+          <div class="stat-info">
+            <div class="stat-label">Wind Speed</div>
+            <div class="stat-value" id="sb-wind">--</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">👁️</div>
+          <div class="stat-info">
+            <div class="stat-label">Visibility</div>
+            <div class="stat-value" id="sb-visibility">--</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🌅</div>
+          <div class="stat-info">
+            <div class="stat-label">Sunrise</div>
+            <div class="stat-value" id="sb-sunrise">--</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🌇</div>
+          <div class="stat-info">
+            <div class="stat-label">Sunset</div>
+            <div class="stat-value" id="sb-sunset">--</div>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🌡</div>
+          <div class="stat-info">
+            <div class="stat-label">Pressure</div>
+            <div class="stat-value" id="sb-pressure">--</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WEATHER ALERTS STRIP ===== -->
+  <div class="alert-strip" id="alert-strip" style="display:none;">
+    <div class="container">
+      <div class="alert-inner">
+        <div class="alert-badge">🚨 Alert</div>
+        <div class="alert-text" id="alert-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FORECAST SECTION ===== -->
+  <section id="forecast" class="forecast-section animate-on-scroll">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">📅 Weather Forecast</div>
+        <h2 class="section-title">7-Day Outlook</h2>
+        <p class="section-subtitle">Plan ahead with our extended forecast — temperature highs & lows, precipitation, and
+          conditions for the coming week.</p>
+      </div>
+
+      <!-- Hourly Forecast -->
+      <div class="hourly-forecast" id="hourly-forecast" aria-label="Hourly forecast">
+        <!-- Populated by JS -->
+        <div class="hourly-card">
+          <div class="hourly-time">--</div>
+          <div class="hourly-icon">⏳</div>
+          <div class="hourly-temp">--°</div>
+        </div>
+      </div>
+
+      <!-- 7-Day Forecast Grid -->
+      <div class="weekly-grid" id="weekly-forecast" aria-label="7-day forecast">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DETAILS SECTION ===== -->
+  <section id="details" class="details-section animate-on-scroll">
+    <div class="container">
+      <div class="section-label">🔬 Deep Dive</div>
+      <h2 class="section-title">Weather Details</h2>
+      <p class="section-subtitle">Detailed atmospheric metrics to give you the full picture of current conditions.</p>
+
+      <div class="details-grid">
+        <div class="detail-card">
+          <div class="detail-icon">💧</div>
+          <div class="detail-label">Humidity</div>
+          <div class="detail-value" id="d-humidity">--%</div>
+          <div class="detail-sub" id="d-humidity-desc">Relative humidity</div>
+          <div class="humidity-bar">
+            <div class="humidity-fill" id="d-humidity-bar" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">🌬️</div>
+          <div class="detail-label">Wind Speed</div>
+          <div class="detail-value" id="d-wind">--</div>
+          <div class="detail-sub" id="d-wind-dir">Direction: --</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">👁️</div>
+          <div class="detail-label">Visibility</div>
+          <div class="detail-value" id="d-visibility">-- km</div>
+          <div class="detail-sub" id="d-visibility-desc">Clear conditions</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon">🌡️</div>
+          <div class="detail-label">Pressure</div>
+          <div class="detail-value" id="d-pressure">-- hPa</div>
+          <div class="detail-sub" id="d-pressure-desc">Atmospheric pressure</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section id="features" class="features-section animate-on-scroll">
+    <div class="container">
+      <div class="section-label">⚡ Why The Weather</div>
+      <h2 class="section-title">Everything You Need<br>to Stay Prepared</h2>
+      <p class="section-subtitle">From quick checks to deep atmospheric analysis, we've got all the tools for every
+        weather need.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🌍</div>
+          <h3>Global Coverage</h3>
+          <p>Search weather for any city, town, or location worldwide via live OpenWeatherMap API integration — millions
+            of data points updated every 10 minutes.</p>
+          <a href="weather.html" class="feature-link">Search a city →</a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">📅</div>
+          <h3>Extended Forecast</h3>
+          <p>Get 7-day forecasts with daily high/low temperatures, precipitation probability, and detailed condition
+            descriptions to plan your week.</p>
+          <a href="#forecast" class="feature-link">View forecast →</a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🚨</div>
+          <h3>Severe Weather Alerts</h3>
+          <p>Stay safe with real-time alerts for thunderstorms, hurricanes, heat waves, and winter storms — delivered
+            before conditions hit your area.</p>
+          <a href="#" class="feature-link">Learn more →</a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🕐</div>
+          <h3>Hourly Breakdown</h3>
+          <p>Plan your day by the hour with temperature, wind, and precipitation data at short intervals — perfect for
+            outdoor activities and commuting.</p>
+          <a href="#forecast" class="feature-link">See hourly →</a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">💨</div>
+          <h3>Air Quality Index</h3>
+          <p>Monitor AQI levels with pollutant breakdowns (PM2.5, PM10, NO₂, O₃) to protect your health on days when
+            outdoor air quality is a concern.</p>
+          <a href="#" class="feature-link">Check AQI →</a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">📱</div>
+          <h3>Mobile Friendly</h3>
+          <p>Fully responsive design works seamlessly across all screen sizes — check the weather on your phone, tablet,
+            or desktop with ease.</p>
+          <a href="weather.html" class="feature-link">Try it now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about" class="about-section animate-on-scroll">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Left -->
+        <div>
+          <div class="section-label">🌤️ About Us</div>
+          <h2 class="section-title">Trusted Weather<br>Since Day One</h2>
+          <p class="section-subtitle">The Weather is built on the belief that weather information should be accurate,
+            fast, and beautiful — not cluttered or confusing.</p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">⚡</div>
+              <div>
+                <h4>Real-Time Data</h4>
+                <p>Powered by OpenWeatherMap's global network — data refreshed continuously so you always have the very
+                  latest conditions.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">🎯</div>
+              <div>
+                <h4>High Accuracy</h4>
+                <p>Our forecasts leverage advanced meteorological models and cross-validated data sources for maximum
+                  precision.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">🔒</div>
+              <div>
+                <h4>Privacy First</h4>
+                <p>We never sell your data. Location access is optional and only used to show local weather — nothing
+                  else.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Right -->
+        <div class="about-stats-grid">
+          <div class="about-stat-card">
+            <span class="about-stat-num">200K+</span>
+            <div class="about-stat-desc">Cities covered globally</div>
+          </div>
+          <div class="about-stat-card">
+            <span class="about-stat-num">10min</span>
+            <div class="about-stat-desc">Data refresh interval</div>
+          </div>
+          <div class="about-stat-card">
+            <span class="about-stat-num">99.9%</span>
+            <div class="about-stat-desc">API uptime reliability</div>
+          </div>
+          <div class="about-stat-card">
+            <span class="about-stat-num">Free</span>
+            <div class="about-stat-desc">Always free to use</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- Brand -->
+          <div class="footer-brand">
+            <a href="index.html" class="nav-logo" style="margin-bottom:16px; display:inline-flex;">
+              <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="28"
+                height="28">
+                <circle cx="10" cy="12" r="5" fill="#29B6F6" />
+                <path
+                  d="M10 7V5M10 19v-2M5 12H3M17 12h-2M7.05 8.05L5.636 6.636M14.364 15.364l-1.414-1.414M7.05 15.95L5.636 17.364M14.364 8.636L12.95 7.222"
+                  stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M14 14a5 5 0 0 1 5-5h.5A3.5 3.5 0 0 1 23 12.5v0a3.5 3.5 0 0 1-3.5 3.5h-9A2 2 0 0 1 8.5 14v0"
+                  fill="rgba(255,255,255,0.15)" stroke="#29B6F6" stroke-width="1.2" />
+              </svg>
+              <span
+                style="background: linear-gradient(90deg, #fff 0%, #29B6F6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">The
+                Weather</span>
+            </a>
+            <p class="footer-desc">Real-time weather data, forecasts, and alerts for over 200,000 cities worldwide. Stay
+              informed, stay safe.</p>
+          </div>
+          <!-- Quick Links -->
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="weather.html">Weather Search</a></li>
+              <li><a href="#forecast">7-Day Forecast</a></li>
+              <li><a href="#details">Weather Details</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <!-- Services -->
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#">Hourly Forecast</a></li>
+              <li><a href="#">Radar Maps</a></li>
+              <li><a href="#">Air Quality</a></li>
+              <li><a href="#">Severe Alerts</a></li>
+              <li><a href="#">Weather API</a></li>
+            </ul>
+          </div>
+          <!-- Support -->
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Use</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Feedback</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 The Weather. All rights reserved. Powered by OpenWeatherMap.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
